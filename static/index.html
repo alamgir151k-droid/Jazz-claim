@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jazz Daily Reward Claim</title>
+<style>
+:root{--g1:#052e1a;--g2:#0a4d2c;--g3:#16a34a;--g4:#4ade80;--bg:#f0fdf4;--card:#fff;--tx:#0f2a1c;--mut:#5b7a68;--bd:#d1ecdc;--red:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#04150c;--card:#0a2417;--tx:#e6f8ec;--mut:#8fb5a0;--bd:#12452a}}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+button,input{font:inherit}a{color:var(--g3)}
+.top{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:1.05rem;display:flex;gap:8px;align-items:center}.logo i{background:var(--g4);color:var(--g1);border-radius:10px;padding:3px 8px;font-style:normal}
+.nav{display:flex;gap:8px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--g3);color:#fff;transition:.15s}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5}
+.btn.ghost{background:rgba(255,255,255,.15)}.btn.out{background:transparent;border:1.5px solid var(--g3);color:var(--g3)}.btn.red{background:var(--red)}.btn.sm{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;border-radius:24px;padding:34px 24px;text-align:center;margin-bottom:18px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem)}.hero p{opacity:.9;margin:10px 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px}
+.card h3{margin-bottom:8px}.mut{color:var(--mut);font-size:.88rem}
+.stat b{display:block;font-size:1.8rem;color:var(--g3)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:10px}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}.day b{display:block;color:var(--g3);font-size:1.15rem}.day:last-child{background:var(--g3);color:#fff}.day:last-child b{color:#fff}
+.sec{margin:22px 0 10px;font-size:1.15rem;font-weight:800}
+.acc{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx)}input:focus{outline:2px solid var(--g4)}
+input[type=time]{width:auto}
+.pill{font-size:.75rem;padding:3px 9px;border-radius:99px;background:#dcfce7;color:#166534;font-weight:700}.pill.off{background:#e5e7eb;color:#4b5563}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.on{display:flex}
+.box{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mut)}.scroll{overflow-x:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g1);color:#fff;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%}.toast.on{opacity:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs .btn{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs .btn.on{background:var(--g3);color:#fff}
+.hide{display:none!important}.feat{font-size:1.6rem}
+</style></head><body>
+<div class="top"><div class="logo"><i>J</i> Jazz Reward Claim</div>
+<div class="nav"><button class="btn ghost sm" id="bAdmin">🛡 Admin</button><button class="btn sm" id="bLogin">Login</button><button class="btn ghost sm hide" id="bOut">Logout</button></div></div>
+
+<div class="wrap">
+<!-- PUBLIC -->
+<div id="vPub">
+ <div class="hero"><h1>🎁 Roz ka Jazz Reward, Automatic</h1><p>Apna Jazz number add karo, claim ka time set karo — baqi sab hum sambhal lenge.</p><button class="btn" style="background:#fff;color:var(--g2)" onclick="openLogin()">Login with OTP</button></div>
+ <div class="grid">
+  <div class="card"><div class="feat">📱</div><h3>Multiple Numbers</h3><p class="mut">Ek hi jagah par 10 tak Jazz numbers.</p></div>
+  <div class="card"><div class="feat">🤖</div><h3>Auto Claim</h3><p class="mut">Har number ka alag time, roz khud claim.</p></div>
+  <div class="card"><div class="feat">🔎</div><h3>Check & Claim</h3><p class="mut">Reward dekho aur ek click mein claim karo.</p></div>
+  <div class="card"><div class="feat">📜</div><h3>History</h3><p class="mut">Har claim ka record aur stats.</p></div>
+ </div>
+ <div class="sec">7-Day Reward List</div><div class="days" id="days"></div>
+</div>
+
+<!-- USER -->
+<div id="vUser" class="hide">
+ <div class="grid" id="stats"></div>
+ <div class="row" style="justify-content:space-between;margin-top:20px"><div class="sec" style="margin:0">My Numbers</div><button class="btn sm" onclick="openLogin()">➕ Add Number</button></div>
+ <div class="acc" id="accs" style="margin-top:10px"></div>
+ <div class="sec">Recent Claims</div><div class="card scroll"><table id="logs"></table></div>
+ <div class="sec">7-Day Rewards</div><div class="days" id="days2"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="vAdmin" class="hide">
+ <div class="row" style="justify-content:space-between"><div class="sec" style="margin:0">🛡 Admin Panel</div><button class="btn red sm" id="bAdminOut">Admin Logout</button></div>
+ <div class="grid" id="aStats" style="margin-top:12px"></div>
+ <div class="tabs" id="aTabs"></div>
+ <div class="card scroll"><table id="aTable"></table></div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="mLogin"><div class="box"><h3>📱 Jazz Login</h3>
+ <div id="s1"><input id="num" inputmode="numeric" placeholder="03XXXXXXXXX"><button class="btn" style="width:100%;margin-top:10px" id="bSend">OTP Bhejo</button></div>
+ <div id="s2" class="hide"><p class="mut" style="margin-bottom:8px">Jazz se aaya OTP likho</p><input id="otp" inputmode="numeric" maxlength="6" placeholder="OTP"><button class="btn" style="width:100%;margin-top:10px" id="bVer">Verify</button></div>
+ <button class="btn out" onclick="cl('mLogin')">Cancel</button></div></div>
+<div class="modal" id="mAdmin"><div class="box"><h3>🛡 Admin Login</h3><input id="code" type="password" placeholder="Admin code"><button class="btn" id="bCode">Login</button><button class="btn out" onclick="cl('mAdmin')">Cancel</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const op=id=>$(id).classList.add("on"),cl=id=>$(id).classList.remove("on");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3200)}
+async function call(p,body,method){try{const r=await fetch(p,{method:method||(body?"POST":"GET"),headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});return await r.json()}catch(e){return{success:false,message:"Network error"}}}
+const fmt=d=>d?new Date(d).toLocaleString("en-GB",{timeZone:"Asia/Karachi"}):"—";
+const show=v=>["vPub","vUser","vAdmin"].forEach(x=>$(x).classList.toggle("hide",x!==v));
+let state={user:false,admin:false};
+
+async function init(){
+ const rw=(await call("/api/rewards")).data||[];
+ const h=rw.map(r=>`<div class="day">${esc(r.day)}<b>${esc(r.reward)}</b></div>`).join("");$("days").innerHTML=h;$("days2").innerHTML=h;
+ const m=(await call("/api/me")).data||{};state=m;route();
+}
+function route(){
+ $("bLogin").classList.toggle("hide",state.user);$("bOut").classList.toggle("hide",!state.user);
+ if(state.admin){show("vAdmin");loadAdmin()}else if(state.user){show("vUser");loadUser()}else show("vPub");
+}
+function openLogin(){$("s1").classList.remove("hide");$("s2").classList.add("hide");$("num").value="";$("otp").value="";op("mLogin")}
+$("bLogin").onclick=openLogin;
+$("bSend").onclick=async()=>{$("bSend").disabled=true;const r=await call("/api/otp/send",{number:$("num").value});$("bSend").disabled=false;toast(r.message||"Done");if(r.success){$("s1").classList.add("hide");$("s2").classList.remove("hide")}};
+$("bVer").onclick=async()=>{$("bVer").disabled=true;const r=await call("/api/otp/verify",{number:$("num").value,otp:$("otp").value});$("bVer").disabled=false;toast(r.message);if(r.success){cl("mLogin");state.user=true;state.admin=false;route()}};
+$("bOut").onclick=async()=>{await call("/api/logout",{});state={user:false,admin:false};route()};
+
+async function loadUser(){
+ const r=await call("/api/accounts");if(!r.success){state.user=false;return route()}
+ const d=r.data,s=d.stats||{};
+ $("stats").innerHTML=[["📱",d.accounts.length+"/"+d.max,"Numbers"],["🎁",s.total_claims??s.claims??0,"Total Claims"],["🤖",d.accounts.filter(a=>a.auto_claim).length,"Auto ON"]].map(x=>`<div class="card stat">${x[0]}<b>${x[1]}</b><span class="mut">${x[2]}</span></div>`).join("");
+ $("accs").innerHTML=d.accounts.map(a=>{const t=String(a.claim_hour).padStart(2,"0")+":"+String(a.claim_minute).padStart(2,"0");return`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(a.label||a.number)}</b><span class="pill ${a.auto_claim?"":"off"}">${a.auto_claim?"AUTO ON":"AUTO OFF"}</span></div>
+ <div class="mut">${esc(a.number)} · ${a.total_claims||0} claims · last: ${esc(a.last_reward||"—")}</div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" onclick="act(${a.id},'claim')">🎁 Claim</button><button class="btn out sm" onclick="act(${a.id},'check')">🔎 Check</button><button class="btn out sm" onclick="act(${a.id},'toggle')">🤖 Auto</button>
+ <input type="time" value="${t}" onchange="setT(${a.id},this.value)"><button class="btn out sm" onclick="rn(${a.id})">✏️</button><button class="btn red sm" onclick="rm(${a.id})">🚪</button></div></div>`}).join("")||'<div class="card mut">Koi number nahi — "Add Number" dabao.</div>';
+ $("logs").innerHTML="<tr><th>Number</th><th>Reward</th><th>Type</th><th>Time</th></tr>"+d.logs.map(l=>`<tr><td>${esc(l.number)}</td><td>${esc(l.reward)}</td><td>${esc(l.source)}</td><td>${fmt(l.claimed_at)}</td></tr>`).join("");
+}
+async function act(id,a){const r=await call(`/api/accounts/${id}/${a}`,{});const x=r.data?" · "+Object.entries(r.data).filter(e=>e[0]!="msisdn").map(e=>e[1]).join(" · "):"";toast((r.message||"Done")+x);loadUser()}
+async function setT(id,v){const[h,m]=v.split(":");const r=await call(`/api/accounts/${id}/schedule`,{hour:+h,minute:+m});toast(r.message);loadUser()}
+async function rn(id){const l=prompt("Number ka naam:");if(l!==null){await call(`/api/accounts/${id}/label`,{label:l});loadUser()}}
+async function rm(id){if(confirm("Is number ko logout karna hai?")){const r=await call(`/api/accounts/${id}/remove`,{});toast(r.message);loadUser()}}
+
+$("bAdmin").onclick=()=>state.admin?route():(op("mAdmin"),$("code").value="");
+$("bCode").onclick=async()=>{const r=await call("/api/admin/login",{code:$("code").value});toast(r.message);if(r.success){cl("mAdmin");state.admin=true;route()}};
+$("code").onkeydown=e=>e.key=="Enter"&&$("bCode").click();
+$("bAdminOut").onclick=async()=>{await call("/api/admin/logout",{});state.admin=false;route()};
+let A=null,tab="accounts";
+async function loadAdmin(){
+ const r=await call("/api/admin/overview");if(!r.success){state.admin=false;return route()}A=r.data;const s=A.summary;
+ $("aStats").innerHTML=[["👥",s.users,"Users"],["📱",s.accounts,"Numbers"],["🤖",s.auto_claim,"Auto ON"],["🎁",s.claims,"Total Claims"],["⏳",s.pending,"Pending OTP"]].map(x=>`<div class="card stat">${x[0]}<b>${x[1]}</b><span class="mut">${x[2]}</span></div>`).join("");
+ $("aTabs").innerHTML=["accounts","users","logs"].map(t=>`<button class="btn sm ${t==tab?"on":""}" onclick="tab='${t}';loadAdmin()">${t.toUpperCase()}</button>`).join("");
+ let h="";
+ if(tab=="accounts")h="<tr><th>Number</th><th>Claims</th><th>Auto</th><th>Time</th><th></th></tr>"+A.accounts.map(a=>`<tr><td>${esc(a.number)}</td><td>${a.total_claims}</td><td>${a.auto_claim?"✅":"—"}</td><td>${a.claim_hour}:${String(a.claim_minute).padStart(2,"0")}</td><td class="row"><button class="btn sm" onclick="aa(${a.id},'claim')">Claim</button><button class="btn out sm" onclick="aa(${a.id},'check')">Check</button><button class="btn out sm" onclick="aa(${a.id},'toggle')">Auto</button><button class="btn red sm" onclick="aa(${a.id},'remove')">✖</button></td></tr>`).join("");
+ if(tab=="users")h="<tr><th>ID</th><th>Numbers</th><th>Claims</th><th>Joined</th></tr>"+A.users.map(u=>`<tr><td>${u.chat_id}</td><td>${u.accounts}</td><td>${u.claims}</td><td>${fmt(u.created_at)}</td></tr>`).join("");
+ if(tab=="logs")h="<tr><th>Number</th><th>Reward</th><th>Type</th><th>Time</th></tr>"+A.logs.map(l=>`<tr><td>${esc(l.number)}</td><td>${esc(l.reward)}</td><td>${esc(l.source)}</td><td>${fmt(l.claimed_at)}</td></tr>`).join("");
+ $("aTable").innerHTML=h;
+}
+async function aa(id,a){if(a=="remove"&&!confirm("Remove?"))return;const r=await call(`/api/admin/accounts/${id}/${a}`,{});toast(r.message||"Done");loadAdmin()}
+init();
+</script></body></html>
